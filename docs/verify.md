@@ -30,17 +30,18 @@ gh attestation verify cv-check/chromaverity-X.Y.Z-py3-none-any.whl --repo Mezzfr
 
 **3. Read the parts list**
 ```bash
-gh attestation verify cv-check/chromaverity-X.Y.Z-py3-none-any.whl --repo Mezzframe/chromaverity --predicate-type https://cyclonedx.org/bom --format json --jq ".[].verificationResult.statement.predicate"
+gh attestation verify cv-check/chromaverity-X.Y.Z-py3-none-any.whl --repo Mezzframe/chromaverity --signer-workflow Mezzframe/chromaverity/.github/workflows/release.yml --source-ref refs/tags/vX.Y.Z --predicate-type https://cyclonedx.org/bom --format json --jq ".[].verificationResult.statement.predicate"
 ```
-`--predicate-type` asks for the SBOM instead of the build record. `--jq` prints only that part of the answer.
+The first flags are the same as in step 2. `--predicate-type` asks for the SBOM instead of the build record. `--jq` prints only that part of the answer.
 
 **Expect no parts.** chromaverity has no required Python dependencies. FFmpeg isn't listed, because you install it yourself, and neither is the optional `mcp` package.
 
 **4. Check PyPI's record (optional)**
 ```bash
 python -m pip install pypi-attestations
-pypi-attestations verify pypi --repository https://github.com/Mezzframe/chromaverity pypi:chromaverity-X.Y.Z-py3-none-any.whl
+pypi-attestations verify pypi --repository https://github.com/Mezzframe/chromaverity cv-check/chromaverity-X.Y.Z-py3-none-any.whl
 ```
+This checks the file you downloaded in step 1 against the record PyPI holds for it.
 
 ## What this doesn't prove
 

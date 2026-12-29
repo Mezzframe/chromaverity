@@ -59,7 +59,8 @@ jobs:
         # Install the wheel into an empty environment and list what's there. --without-pip
         # matters: otherwise pip itself shows up as one of our parts. The small pyproject
         # names the package, because the real one reads its version from the code and the
-        # SBOM tool would leave it blank.
+        # SBOM tool would leave it blank. Don't add --no-deps to the install: a dependency
+        # someone added would then be missing from the SBOM, and the check would still pass.
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
