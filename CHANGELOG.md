@@ -4,7 +4,16 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versio
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-29
+
+The first release with a signed build record and SBOM. The checks are the same as in 0.1.0.
+
+### Fixed
+- The release SBOM now has a serial number. Without one, GitHub's signing step refused it. `scripts/check_sbom.py` looks for it, so a dry run catches this.
+
 ## [0.1.1] - 2026-12-29
+
+**Never published to PyPI.** Signing the SBOM failed, so the upload didn't run. Use 0.1.2, which has everything below.
 
 The checks are the same as in 0.1.0. This release changes how the package is built and published, and brings the docs up to date.
 
@@ -81,6 +90,7 @@ First release. Everything below is new in 0.1.0; the Security, Fixed, Changed an
 - `scripts/make_zoo.py`: synthetic mislabel zoo v0.1 (7 clips).
 - Educational docs (00-10, glossary, 4 ADRs), CI, gitleaks pre-commit hook.
 
-[Unreleased]: https://github.com/Mezzframe/chromaverity/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/Mezzframe/chromaverity/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/Mezzframe/chromaverity/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/Mezzframe/chromaverity/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Mezzframe/chromaverity/releases/tag/v0.1.0

@@ -4,8 +4,8 @@
 Why
 ---
 An SBOM (software bill of materials) is a parts list. A wrong one is worse than
-none, because it gets signed and looks official. Our first try had both faults
-this script looks for: no version for chromaverity, and pip listed as a part.
+none, because it gets signed and looks official. Our own tries gave us no version
+for chromaverity, pip listed as a part, and a file the signer refused.
 
 chromaverity has no required Python dependencies (CLAUDE.md, rule 7), so the
 right list is empty. If that ever changes, this check has to change with it.
@@ -30,7 +30,8 @@ def problems(sbom: object, version: str) -> list[str]:
     """Everything wrong with this SBOM, in plain words. Empty means it's right."""
     if not isinstance(sbom, dict) or sbom.get("bomFormat") != "CycloneDX":
         return ["not a CycloneDX SBOM"]
-    found = []
+    # actions/attest refuses a CycloneDX file without these two (its src/sbom.ts, v4.2.2).
+    found = [f"has no {key}" for key in ("specVersion", "serialNumber") if not sbom.get(key)]
     metadata = sbom.get("metadata")
     root = metadata.get("component") if isinstance(metadata, dict) else None
     if not isinstance(root, dict):

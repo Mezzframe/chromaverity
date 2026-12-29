@@ -2,7 +2,7 @@
 
 You can check that a chromaverity file really came from our repo, which commit it was built from, and what's inside it. You don't have to take our word for it.
 
-**This covers releases after v0.1.0.** v0.1.0 has only PyPI's own signed record, made when the repo still lived at `Novapakt/chromaverity`.
+**This covers v0.1.2 and later.** v0.1.1 never reached PyPI, because its SBOM couldn't be signed. v0.1.0 has only PyPI's own signed record, made when the repo still lived at `Novapakt/chromaverity`.
 
 ## What you can check
 
