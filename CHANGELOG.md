@@ -4,6 +4,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versio
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-29
+
+The checks are the same as in 0.1.0. This release changes how the package is built and published, and brings the docs up to date.
+
 ### Added
 - Releases get a signed build record and a signed SBOM (parts list), made in a separate job before anything is uploaded to PyPI. `docs/verify.md` shows how to check them.
 - The release workflow can be started by hand as a dry run: it builds and checks everything, signs nothing and uploads nothing.
@@ -77,5 +81,6 @@ First release. Everything below is new in 0.1.0; the Security, Fixed, Changed an
 - `scripts/make_zoo.py`: synthetic mislabel zoo v0.1 (7 clips).
 - Educational docs (00-10, glossary, 4 ADRs), CI, gitleaks pre-commit hook.
 
-[Unreleased]: https://github.com/Mezzframe/chromaverity/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Mezzframe/chromaverity/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/Mezzframe/chromaverity/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Mezzframe/chromaverity/releases/tag/v0.1.0
