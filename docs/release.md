@@ -25,10 +25,10 @@ The repo moved from the maintainer's personal account (`Novapakt`) to the `Mezzf
 
 1. On pypi.org, open **chromaverity → Settings → Publishing**.
 2. **Add** a GitHub publisher with the values in the table above (owner `Mezzframe`).
-3. Check the `pypi` environment still exists under the repo's **Settings → Environments** ⟨verify: environments should move with a transferred repo⟩.
+3. Check the `pypi` environment still exists under the repo's **Settings → Environments**.
 4. After the next release goes through, **remove** the old `Novapakt` publisher entry.
 
-Add first, remove last: that way there's never a moment with no working publisher.
+Add first, remove last: that way there's never a moment with no working publisher. **Steps 1 to 3 were done on 2026-12-29.** Step 4 waits for the next release.
 
 ## Cutting a release
 
@@ -44,6 +44,14 @@ Add first, remove last: that way there's never a moment with no working publishe
 
    `gh run list` shows runs; `--branch main` keeps only runs on `main`, `--workflow ci` keeps only the test workflow (the `name: ci` at the top of `.github/workflows/ci.yml`, so other workflows such as Dependabot's don't show up), and `--limit 1` shows just the newest. Its ID column is the `<run-id>`. `gh run watch <run-id>` follows that run live until it ends; `--exit-status` makes it exit non-zero if the run fails, so you can't miss a red result.
 
+   Then do a dry run of the release workflow. It builds the files and the SBOM, but signs nothing and uploads nothing:
+
+   ```bash
+   gh workflow run release.yml --ref main
+   ```
+
+   `gh workflow run` starts a workflow by hand, and `--ref main` says which branch to run it on. Only the `build` job should run; `attest` and `publish` show as skipped.
+
 5. Create the release from `main`:
 
    ```bash
@@ -52,7 +60,7 @@ Add first, remove last: that way there's never a moment with no working publishe
 
    `gh release create` makes the git tag and the GitHub release in one step. `--target main` tags the current tip of `main`. `--notes-file` is the text shown on the release page (paste that version's CHANGELOG section into it).
 
-6. Publishing the release starts `.github/workflows/release.yml`. It refuses to continue if the tag (`v0.1.0`) and the package version (`0.1.0`) differ, builds, runs `twine check`, and uploads. Watch it with `gh run watch`.
+6. Publishing the release starts `.github/workflows/release.yml`. It refuses to continue if the tag (`v0.1.0`) and the package version (`0.1.0`) differ, builds, runs `twine check`, makes and checks the SBOM, signs, and uploads. Watch it with `gh run watch`. If the `pypi` environment has a required reviewer, the upload waits for their click.
 
 **A version number can be uploaded to PyPI only once.** If something is wrong after upload, you can "yank" it on pypi.org (hidden from new installs, still downloadable for anyone who pinned it), but you can't replace the files. Fix forward with the next patch version.
 
@@ -64,6 +72,8 @@ python -m venv /tmp/cv-check && /tmp/cv-check/bin/pip install chromaverity==X.Y.
 ```
 
 On Windows PowerShell use a folder such as `$env:TEMP\cv-check` and `\Scripts\` instead of `/bin/`.
+
+Then check the signatures, as anyone else would: [verify.md](verify.md).
 
 ## Troubleshooting
 

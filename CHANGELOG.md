@@ -5,9 +5,12 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versio
 ## [Unreleased]
 
 ### Added
+- Releases get a signed build record and a signed SBOM (parts list), made in a separate job before anything is uploaded to PyPI. `docs/verify.md` shows how to check them.
+- The release workflow can be started by hand as a dry run: it builds and checks everything, signs nothing and uploads nothing.
 - `AI.md`: where AI helped build chromaverity, how agents use it, and what AI doesn't do here. Linked from a README badge.
 
 ### Changed
+- The release workflow installs exact versions of its build tools.
 - README quick start shows `pip install chromaverity` (plus FFmpeg) before the from-source steps.
 - README no longer says the repo is published from the maintainer's personal account; it lives in the Mezzframe org.
 - All repo links (README, docs, `pyproject.toml`, `CITATION.cff`, issue template) point at `github.com/Mezzframe/chromaverity`. The release guide covers moving the PyPI trusted publisher to the new owner.
