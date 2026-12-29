@@ -16,7 +16,8 @@ def sbom(name="chromaverity", version="1.2.3", **extra):
     root = {"name": name, "type": "application"}
     if version is not None:
         root["version"] = version
-    return {"bomFormat": "CycloneDX", "specVersion": "1.6", "metadata": {"component": root}, **extra}
+    base = {"bomFormat": "CycloneDX", "specVersion": "1.6", "serialNumber": "urn:uuid:0-1"}
+    return {**base, "metadata": {"component": root}, **extra}
 
 
 def run(tmp_path, text, version="1.2.3"):
@@ -38,6 +39,9 @@ def test_a_right_sbom_passes(tmp_path, version, extra):
         (sbom(version=None), "version is None"),               # what the usual command gave us
         (sbom(components=[{"name": "pip"}]), "don't ship: pip"),   # and this
         (sbom(components="pip"), "not a list"),
+        (sbom(serialNumber=None), "has no serialNumber"),      # what stopped v0.1.1
+        (sbom(serialNumber=""), "has no serialNumber"),
+        (sbom(specVersion=None), "has no specVersion"),
         (sbom(name="chromaverity-evil"), "describes 'chromaverity-evil'"),
         ({"bomFormat": "CycloneDX"}, "describes None"),
         ({"bomFormat": "CycloneDX", "metadata": []}, "describes None"),
