@@ -10,7 +10,7 @@ Sized for a few hours a week. Two-week sprints (Mezzframe DELIVERY spine). Order
 - [x] Synthetic mislabel zoo v0.1 + test suite
 - [x] CI green on GitHub from a clean clone
 - [x] Tag `v0.1.0` and publish it as a GitHub release
-- [ ] Publish to PyPI (name `chromaverity` free, checked 2026-10-14; Trusted Publishing needs a one-time setup on pypi.org)
+- [x] Publish to PyPI (2026-10-15, with Trusted Publishing)
 
 ## v0.2 · "zoo goes real"
 - [x] FFmpeg version in every report (reproducibility)
@@ -22,7 +22,7 @@ Sized for a few hours a week. Two-week sprints (Mezzframe DELIVERY spine). Order
 - [ ] Full luma histogram + chroma evidence for range
 - [ ] Retag via `av1_metadata` ⟨verify options⟩
 - [x] Dependabot for actions and pip; actions pinned to commit SHAs
-- [ ] SBOM on release
+- [ ] Signed build record and SBOM on release (the workflow is ready; tick this once a release carries both)
 - [x] CI on macOS and Windows too, so [install.md](docs/install.md) can say "tested" for all three
 - [ ] New check: container `colr` box and bitstream VUI disagree (found while fixing FFmpeg 9 retags; needs the next free CT1xx/CT2xx ID)
 - [x] Print proposed fixes quoted for PowerShell on Windows, not only bash

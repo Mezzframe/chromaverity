@@ -11,7 +11,7 @@ These docs are written so that anyone on the project can explain what chromaveri
 | A broadcast / video engineer | [00 Why](00-why.md) | [03 Range detection](03-range-detection.md), [06 Checks reference](06-checks-reference.md) |
 | An AI / agent builder | [00 Why](00-why.md) | [08 Using it from Claude Code](08-claude-code.md), [05 Report format](05-report-format.md) |
 | A contributor | [02 How it works](02-how-it-works.md) | [CONTRIBUTING](../CONTRIBUTING.md), [ADRs](adr/), [10 Learning path](10-learning-path.md) |
-| Reviewing security | [07 Security](07-security.md) | [SECURITY.md](../SECURITY.md) |
+| Reviewing security | [07 Security](07-security.md) | [Checking a release](verify.md), [SECURITY.md](../SECURITY.md) |
 
 ## All docs
 
@@ -30,6 +30,7 @@ These docs are written so that anyone on the project can explain what chromaveri
 | 10 | [Learning path](10-learning-path.md) | What to learn, what to outsource, in what order |
 | | [Install](install.md) | Setup on macOS, Windows and Linux, shell differences, troubleshooting |
 | | [Release](release.md) | How a version gets tagged and published to PyPI, and the one-time Trusted Publishing setup |
+| | [Checking a release](verify.md) | How to check where a release file came from and what's in it |
 | | [Glossary](glossary.md) | Terms, in one place |
 | | [ADRs](adr/) | Decisions and the reasons behind them |
 | | [Work orders](work-orders/) | Numbered maintenance tasks (WO-001, ...), each one a checklist Claude Code carried out and Mark reviewed commit by commit. Read one to see how changes get made here |
