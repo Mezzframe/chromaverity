@@ -22,7 +22,7 @@ Sized for a few hours a week. Two-week sprints (Mezzframe DELIVERY spine). Order
 - [ ] Full luma histogram + chroma evidence for range
 - [ ] Retag via `av1_metadata` ⟨verify options⟩
 - [x] Dependabot for actions and pip; actions pinned to commit SHAs
-- [ ] Signed build record and SBOM on release (the workflow is ready; tick this once a release carries both)
+- [x] Signed build record and SBOM on release (first one: v0.1.2, 2026-12-29)
 - [x] CI on macOS and Windows too, so [install.md](docs/install.md) can say "tested" for all three
 - [ ] New check: container `colr` box and bitstream VUI disagree (found while fixing FFmpeg 9 retags; needs the next free CT1xx/CT2xx ID)
 - [x] Print proposed fixes quoted for PowerShell on Windows, not only bash

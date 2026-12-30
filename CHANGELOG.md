@@ -4,6 +4,9 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versio
 
 ## [Unreleased]
 
+### Changed
+- Docs: `verify.md` says what a failed check looks like, and the release guide says to check the signatures before approving the upload.
+
 ## [0.1.2] - 2026-12-29
 
 The first release with a signed build record and SBOM. The checks are the same as in 0.1.0.
