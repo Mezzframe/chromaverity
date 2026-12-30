@@ -28,7 +28,7 @@ The repo moved from the maintainer's personal account (`Novapakt`) to the `Mezzf
 3. Check the `pypi` environment still exists under the repo's **Settings → Environments**.
 4. After the next release goes through, **remove** the old `Novapakt` publisher entry.
 
-Add first, remove last: that way there's never a moment with no working publisher. **Steps 1 to 3 were done on 2026-12-29.** Step 4 waits for the next release.
+Add first, remove last: that way there's never a moment with no working publisher. **Steps 1 to 3 were done on 2026-12-29,** and v0.1.2 was published through the new entry the same day.
 
 ## Cutting a release
 
@@ -60,7 +60,7 @@ Add first, remove last: that way there's never a moment with no working publishe
 
    `gh release create` makes the git tag and the GitHub release in one step. `--target main` tags the current tip of `main`. `--notes-file` is the text shown on the release page (paste that version's CHANGELOG section into it).
 
-6. Publishing the release starts `.github/workflows/release.yml`. It refuses to continue if the tag (`v0.1.0`) and the package version (`0.1.0`) differ, builds, runs `twine check`, makes and checks the SBOM, signs, and uploads. Watch it with `gh run watch`. If the `pypi` environment has a required reviewer, the upload waits for their click.
+6. Publishing the release starts `.github/workflows/release.yml`. It refuses to continue if the tag (`v0.1.0`) and the package version (`0.1.0`) differ, builds, runs `twine check`, makes and checks the SBOM, signs, and uploads. Watch it with `gh run watch`. If the `pypi` environment has a required reviewer, the upload waits for their click. Check the signatures before clicking: download the files with `gh run download <run-id> --name dist --dir cv-check`, then use steps 2 and 3 of [verify.md](verify.md) on them. That's the last chance to stop a bad file.
 
 **A version number can be uploaded to PyPI only once.** If something is wrong after upload, you can "yank" it on pypi.org (hidden from new installs, still downloadable for anyone who pinned it), but you can't replace the files. Fix forward with the next patch version.
 

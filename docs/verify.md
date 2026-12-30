@@ -28,6 +28,8 @@ gh attestation verify cv-check/chromaverity-X.Y.Z-py3-none-any.whl --repo Mezzfr
 ```
 `--repo` says where the file should come from, `--signer-workflow` which workflow should have signed it, and `--source-ref` which tag it was built from. If any of them is wrong, or one byte of the file changed, the check fails.
 
+**`HTTP 404: Not Found` means there's no signed record for this exact file.** It isn't a network problem. We added one byte to a copy of the v0.1.2 wheel, and that's the answer we got. Treat it as a failed check.
+
 **3. Read the parts list**
 ```bash
 gh attestation verify cv-check/chromaverity-X.Y.Z-py3-none-any.whl --repo Mezzframe/chromaverity --signer-workflow Mezzframe/chromaverity/.github/workflows/release.yml --source-ref refs/tags/vX.Y.Z --predicate-type https://cyclonedx.org/bom --format json --jq ".[].verificationResult.statement.predicate"
